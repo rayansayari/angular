@@ -1,4 +1,40 @@
-.notif { padding: 6px; border-bottom: 1px solid #eee; }
-.notif p { margin: 0; }
-.unread { background: #fff6e0; font-weight: bold; }
-button { margin-top: 4px; cursor: pointer; }
+.box {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.box h3 { margin: 0 0 12px; font-size: 0.98rem; }
+.notif {
+  margin-bottom: 8px;
+  padding: 10px;
+  border: 1px solid #edf0f5;
+  border-radius: 10px;
+  background: #fafbfe;
+}
+.notif.unread { border-left: 3px solid var(--warning); background: #fffaf2; }
+.notif p { margin: 0 0 5px; color: #374151; font-size: 0.82rem; line-height: 1.4; }
+.notif small { color: var(--muted); }
+.notif button {
+  display: block;
+  margin-top: 8px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.box > button {
+  min-height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.box > button:hover { border-color: #bfc5d2; color: var(--text); }

@@ -1,28 +1,54 @@
 <section class="conferences">
-  <h2>Conférences à venir</h2>
+  <div class="section-heading">
+    <div>
+      <span class="section-kicker">À découvrir</span>
+      <h2>Conférences à venir</h2>
+    </div>
+  </div>
 
   @if (conferences().length === 0) {
     <p class="empty">Aucune conférence enregistrée.</p>
   } @else {
 
-    <input type="text" placeholder="Rechercher par titre..." [(ngModel)]="search" />
+    <label class="search-field">
+      <span aria-hidden="true">⌕</span>
+      <input type="search" placeholder="Rechercher une conférence..." [(ngModel)]="search" />
+    </label>
 
-    @for (c of upcoming(); track c.id) {
-      <article class="card">
-        <h3>{{ c.title | uppercase }}</h3>
-        <p>{{ c.description }}</p>
-        <p>📅 {{ c.date | date:'dd/MM/yyyy HH:mm' }} &nbsp; 📍 {{ c.place }}</p>
-        <p>Participants : {{ c.nbParticipants }} / {{ c.maxParticipants }}</p>
-
-        <button [ngClass]="buttonClass(c)"
-                [disabled]="remaining(c) === 0"
-                (click)="register(c)">
-          S'inscrire
-        </button>
-      </article>
-    } @empty {
-      <p class="empty">Aucune conférence ne correspond à votre recherche.</p>
-    }
+    <div class="conference-grid">
+      @for (c of upcoming(); track c.id) {
+        <article class="card">
+          <div class="card-top">
+            <span class="category">Événement</span>
+            <span class="spots">{{ remaining(c) }} places</span>
+          </div>
+          <h3>{{ c.title | uppercase }}</h3>
+          <p class="description">{{ c.description }}</p>
+          <div class="metadata">
+            <p><span aria-hidden="true">◷</span> {{ c.date | date:'dd/MM/yyyy · HH:mm' }}</p>
+            <p><span aria-hidden="true">⌖</span> {{ c.place }}</p>
+          </div>
+          <div class="capacity">
+            <div class="capacity-label">
+              <span>Participants</span>
+              <strong>{{ c.nbParticipants }} / {{ c.maxParticipants }}</strong>
+            </div>
+            <div class="progress" role="progressbar"
+                 [attr.aria-valuenow]="c.nbParticipants"
+                 [attr.aria-valuemax]="c.maxParticipants">
+              <span [style.width.%]="c.nbParticipants / c.maxParticipants * 100"></span>
+            </div>
+          </div>
+          <button [ngClass]="buttonClass(c)"
+                  [disabled]="remaining(c) === 0"
+                  (click)="register(c)">
+            {{ remaining(c) === 0 ? 'Complet' : 'S’inscrire' }}
+          </button>
+        </article>
+      } @empty {
+        <p class="empty">Aucune conférence ne correspond à votre recherche.</p>
+      }
+    </div>
 
   }
 </section>

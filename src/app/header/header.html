@@ -1,4 +1,7 @@
-<header>
-  <h1>🎤 {{ title }}</h1>
-  <p>{{ subtitle }} · {{ today | date:'dd/MM/yyyy' }}</p>
+<header class="header-container">
+  <div>
+    <span class="eyebrow">ESPRIT Events</span>
+    <h1>{{ title }}</h1>
+    <p>{{ subtitle }} <span aria-hidden="true">·</span> {{ today | date:'dd/MM/yyyy' }}</p>
+  </div>
 </header>

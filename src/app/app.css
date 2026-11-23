@@ -1,0 +1,24 @@
+:host { display: block; min-height: 100vh; }
+main {
+  width: min(1180px, calc(100% - 40px));
+  margin: 32px auto;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+aside { display: grid; gap: 18px; }
+app-user-profile, app-friends-list, app-notifications, app-conference-list {
+  display: block;
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  main { width: min(100% - 28px, 760px); grid-template-columns: 1fr; }
+  aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  app-notifications { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+  main { width: min(100% - 20px, 560px); margin: 20px auto; }
+  aside { grid-template-columns: 1fr; }
+  app-notifications { grid-column: auto; }
+}
