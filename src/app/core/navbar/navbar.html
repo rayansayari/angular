@@ -1,0 +1,12 @@
+<nav class="navbar">
+  @for (item of menu; track item.path) {
+    <a [routerLink]="item.path"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: !!item.exact }">
+      {{ item.label }}
+      @if (item.label === 'Mes inscriptions') {
+        <span class="badge">{{ bookedCount() }}</span>
+      }
+    </a>
+  }
+</nav>

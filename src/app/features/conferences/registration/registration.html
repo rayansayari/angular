@@ -1,0 +1,45 @@
+<section class="page-card">
+  <span class="kicker">Nouvelle réservation</span>
+  <h2>Inscription à une conférence</h2>
+  <p class="subtitle">Complétez ce formulaire pour réserver votre place.</p>
+
+  <form (ngSubmit)="submit()" class="form-grid">
+    <label>
+      <span>Nom complet</span>
+      <input type="text"
+             name="fullName"
+             placeholder="Ex. Ahmed Ben Salah"
+             [(ngModel)]="fullName"
+             required />
+    </label>
+
+    <label>
+      <span>Adresse email</span>
+      <input type="email"
+             name="email"
+             placeholder="Ex. ahmed@esprit.tn"
+             [(ngModel)]="email"
+             required />
+    </label>
+
+    <label>
+      <span>Conférence</span>
+      <select name="conferenceId" [(ngModel)]="selectedConferenceId" required>
+        <option [ngValue]="null">-- Sélectionner une conférence --</option>
+        @for (c of upcoming(); track c.id) {
+          <option [ngValue]="c.id"
+                  [disabled]="remaining(c.maxParticipants, c.nbParticipants) === 0 || isBooked(c.id)">
+            {{ c.title }} ({{ c.place }} · {{ remaining(c.maxParticipants, c.nbParticipants) }} places)
+            @if (isBooked(c.id)) { — Déjà inscrit }
+          </option>
+        }
+      </select>
+    </label>
+
+    <button type="submit">Valider l’inscription</button>
+  </form>
+
+  @if (feedback()) {
+    <p class="feedback">{{ feedback() }}</p>
+  }
+</section>

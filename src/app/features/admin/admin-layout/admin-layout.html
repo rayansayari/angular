@@ -1,0 +1,17 @@
+<section class="admin-shell">
+  <header class="admin-header">
+    <div>
+      <span class="kicker">Administration</span>
+      <h2>Espace de gestion ConfTech</h2>
+    </div>
+    <nav class="admin-nav">
+      @for (link of links; track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="active">{{ link.label }}</a>
+      }
+    </nav>
+  </header>
+
+  <div class="admin-content">
+    <router-outlet />
+  </div>
+</section>

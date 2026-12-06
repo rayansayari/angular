@@ -1,0 +1,14 @@
+<h3>Taux de remplissage par conférence</h3>
+<div class="stats-list">
+  @for (item of stats(); track item.id) {
+    <div class="stat-row">
+      <div class="stat-top">
+        <strong>{{ item.title }} ({{ item.place }})</strong>
+        <span>{{ item.participants }} / {{ item.max }} ({{ item.rate }} %)</span>
+      </div>
+      <div class="bar">
+        <span [style.width.%]="item.rate"></span>
+      </div>
+    </div>
+  }
+</div>

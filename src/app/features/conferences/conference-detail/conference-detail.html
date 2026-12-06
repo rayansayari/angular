@@ -1,0 +1,49 @@
+@if (conference(); as c) {
+  <article class="detail-card">
+    <div class="detail-top">
+      <a class="back-link" routerLink="/conferences">← Retour à la liste</a>
+      <span class="spots">{{ remaining(c) }} places disponibles</span>
+    </div>
+
+    <h2>{{ c.title | uppercase }}</h2>
+    <p class="description">{{ c.description }}</p>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <span>Date et heure</span>
+        <strong>{{ c.date | date:'dd/MM/yyyy · HH:mm' }}</strong>
+      </div>
+      <div class="info-item">
+        <span>Lieu</span>
+        <strong>{{ c.place }}</strong>
+      </div>
+      <div class="info-item">
+        <span>Participants</span>
+        <strong>{{ c.nbParticipants }} / {{ c.maxParticipants }}</strong>
+      </div>
+    </div>
+
+    <div class="capacity">
+      <div class="progress" role="progressbar"
+           [attr.aria-valuenow]="c.nbParticipants"
+           [attr.aria-valuemax]="c.maxParticipants">
+        <span [style.width.%]="c.nbParticipants / c.maxParticipants * 100"></span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button [ngClass]="buttonClass(c)"
+              [disabled]="remaining(c) === 0 || isBooked(c)"
+              (click)="register(c)">
+        {{ isBooked(c) ? 'Inscrit ✓' : remaining(c) === 0 ? 'Complet' : 'S’inscrire' }}
+      </button>
+      <a class="btn-secondary" routerLink="/conferences">Retour à la liste</a>
+    </div>
+  </article>
+} @else {
+  <section class="not-found-box">
+    <h2>Conférence introuvable</h2>
+    <p>Aucune conférence ne correspond à l’identifiant demandé ({{ id() }}).</p>
+    <a routerLink="/conferences">Retour au catalogue des conférences</a>
+  </section>
+}

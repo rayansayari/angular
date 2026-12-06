@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe, UpperCasePipe } from '@angular/common';
-import { BookingService } from '../services/booking';
+import { BookingService } from '../../../core/services/booking';
 
 @Component({
   selector: 'app-user-profile',

@@ -1,0 +1,71 @@
+.detail-card, .not-found-box {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.detail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.back-link { color: var(--primary); font-weight: 700; text-decoration: none; font-size: 0.9rem; }
+.back-link:hover { text-decoration: underline; }
+.spots {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #efefff;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+h2 { margin: 0 0 10px; font-size: 1.6rem; }
+.description { margin: 0 0 20px; color: var(--muted); line-height: 1.55; }
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.info-item { display: grid; gap: 4px; }
+.info-item span { font-size: 0.78rem; color: var(--muted); }
+.info-item strong { font-size: 0.95rem; }
+.capacity { margin: 18px 0 22px; }
+.progress { height: 8px; overflow: hidden; border-radius: 999px; background: #edf0f5; }
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.actions button, .btn-secondary, .not-found-box a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border-radius: 9px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+.actions button { border: 0; color: #fff; }
+.btn-green { background: var(--success); }
+.btn-orange { background: var(--warning); }
+.btn-red { background: var(--danger); }
+.actions button:disabled { background: #d1d5db; cursor: not-allowed; }
+.btn-secondary { background: #eef0ff; color: var(--primary); }
+.not-found-box { text-align: center; }
+.not-found-box p { color: var(--muted); margin-bottom: 18px; }
+.not-found-box a { background: var(--primary); color: #fff; }
+@media (max-width: 620px) {
+  .info-grid { grid-template-columns: 1fr; }
+}

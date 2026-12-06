@@ -1,0 +1,19 @@
+<h3>Utilisateurs enregistrés</h3>
+<table class="users-table">
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Email</th>
+      <th>Rôle</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (u of users(); track u.id) {
+      <tr>
+        <td>{{ u.name }}</td>
+        <td>{{ u.email }}</td>
+        <td><span class="role">{{ u.role }}</span></td>
+      </tr>
+    }
+  </tbody>
+</table>

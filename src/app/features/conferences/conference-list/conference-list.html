@@ -22,7 +22,9 @@
             <span class="category">Événement</span>
             <span class="spots">{{ remaining(c) }} places</span>
           </div>
-          <h3>{{ c.title | uppercase }}</h3>
+          <h3>
+            <a class="title-link" [routerLink]="['/conferences', c.id]">{{ c.title | uppercase }}</a>
+          </h3>
           <p class="description">{{ c.description }}</p>
           <div class="metadata">
             <p><span aria-hidden="true">◷</span> {{ c.date | date:'dd/MM/yyyy · HH:mm' }}</p>
@@ -39,11 +41,14 @@
               <span [style.width.%]="c.nbParticipants / c.maxParticipants * 100"></span>
             </div>
           </div>
-          <button [ngClass]="buttonClass(c)"
-                  [disabled]="remaining(c) === 0 || isBooked(c)"
-                  (click)="register(c)">
-            {{ isBooked(c) ? 'Inscrit ✓' : remaining(c) === 0 ? 'Complet' : 'S’inscrire' }}
-          </button>
+          <div class="card-actions">
+            <a class="detail-link" [routerLink]="['/conferences', c.id]">Voir le détail</a>
+            <button [ngClass]="buttonClass(c)"
+                    [disabled]="remaining(c) === 0 || isBooked(c)"
+                    (click)="register(c)">
+              {{ isBooked(c) ? 'Inscrit ✓' : remaining(c) === 0 ? 'Complet' : 'S’inscrire' }}
+            </button>
+          </div>
         </article>
       } @empty {
         <p class="empty">Aucune conférence ne correspond à votre recherche.</p>

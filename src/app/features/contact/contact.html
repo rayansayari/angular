@@ -1,0 +1,28 @@
+<section class="page-card">
+  <span class="kicker">Assistance</span>
+  <h2>Nous contacter</h2>
+  <p class="subtitle">Une question sur les conférences ? Envoyez-nous un message.</p>
+
+  <form (ngSubmit)="send()" class="form-grid">
+    <label>
+      <span>Nom</span>
+      <input type="text" name="name" placeholder="Votre nom" [(ngModel)]="name" required />
+    </label>
+
+    <label>
+      <span>Email</span>
+      <input type="email" name="email" placeholder="votre@email.com" [(ngModel)]="email" required />
+    </label>
+
+    <label>
+      <span>Message</span>
+      <textarea name="message" rows="4" placeholder="Votre message..." [(ngModel)]="message" required></textarea>
+    </label>
+
+    <button type="submit">Envoyer</button>
+  </form>
+
+  @if (sent()) {
+    <p class="feedback">Merci ! Votre message a bien été envoyé à l’équipe ESPRIT Events.</p>
+  }
+</section>

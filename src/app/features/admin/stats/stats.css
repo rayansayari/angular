@@ -1,0 +1,23 @@
+h3 { margin: 0 0 16px; font-size: 1.15rem; }
+.stats-list { display: grid; gap: 14px; }
+.stat-row {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+.stat-top span { color: var(--muted); }
+.bar { height: 8px; border-radius: 999px; background: #edf0f5; overflow: hidden; }
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}

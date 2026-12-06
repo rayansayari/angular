@@ -1,0 +1,20 @@
+h3 { margin: 0 0 16px; font-size: 1.15rem; }
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th, td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+}
+th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.role {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #efefff;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+}

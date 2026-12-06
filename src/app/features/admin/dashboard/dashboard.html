@@ -1,0 +1,19 @@
+<h3>Vue d’ensemble</h3>
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <span>Conférences au catalogue</span>
+    <strong>{{ totalConferences() }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span>Conférences à venir</span>
+    <strong>{{ upcomingCount() }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span>Taux de remplissage global</span>
+    <strong>{{ fillRate() }} %</strong>
+  </div>
+  <div class="kpi-card">
+    <span>Réservations session active</span>
+    <strong>{{ sessionBookings() }}</strong>
+  </div>
+</div>

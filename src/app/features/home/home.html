@@ -1,0 +1,45 @@
+<div class="home-layout">
+  <aside>
+    <app-friends-list />
+    <app-notifications />
+  </aside>
+
+  <section class="welcome-panel">
+    <div class="hero">
+      <span class="kicker">Plateforme ESPRIT Events</span>
+      <h2>Bienvenue sur Gestion des conférences</h2>
+      <p>
+        Découvrez les conférences technologiques à venir, réservez votre place en un clic
+        et suivez votre programme personnalisé.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" routerLink="/conferences">Explorer le catalogue</a>
+        <a class="btn-secondary" routerLink="/conferences/registration">S’inscrire à une session</a>
+      </div>
+    </div>
+
+    <div class="preview-header">
+      <h3>Prochaines conférences</h3>
+      <a routerLink="/conferences">Tout voir →</a>
+    </div>
+
+    <div class="preview-grid">
+      @for (c of previewConferences(); track c.id) {
+        <article class="preview-card">
+          <div class="preview-meta">
+            <span>{{ c.date | date:'dd/MM/yyyy · HH:mm' }}</span>
+            <strong>{{ remaining(c.maxParticipants, c.nbParticipants) }} places</strong>
+          </div>
+          <h4>{{ c.title }}</h4>
+          <p>{{ c.description }}</p>
+          <div class="preview-footer">
+            <span>📍 {{ c.place }}</span>
+            <a [routerLink]="['/conferences', c.id]">Voir le détail</a>
+          </div>
+        </article>
+      } @empty {
+        <p class="empty">Aucune conférence à venir pour le moment.</p>
+      }
+    </div>
+  </section>
+</div>

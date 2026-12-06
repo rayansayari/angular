@@ -53,6 +53,8 @@
 .category { padding: 5px 9px; color: var(--primary); background: #efefff; }
 .spots { color: var(--muted); }
 .card h3 { margin: 16px 0 6px; font-size: 1.08rem; letter-spacing: -0.01em; }
+.title-link { color: var(--text); text-decoration: none; }
+.title-link:hover { color: var(--primary); text-decoration: underline; }
 .description { min-height: 42px; margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
 .metadata {
   display: grid;
@@ -68,10 +70,22 @@
 .capacity-label strong { color: var(--text); }
 .progress { height: 6px; overflow: hidden; border-radius: 999px; background: #edf0f5; }
 .progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+.card-actions {
+  margin-top: auto;
+  display: grid;
+  gap: 8px;
+}
+.detail-link {
+  text-align: center;
+  color: var(--primary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.detail-link:hover { text-decoration: underline; }
 .card button {
   width: 100%;
   min-height: 42px;
-  margin-top: auto;
   border: 0;
   border-radius: 9px;
   color: #fff;
