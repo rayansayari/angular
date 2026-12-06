@@ -11,4 +11,16 @@
   }
 
   <button (click)="toggleEdit()">{{ editing ? 'Enregistrer' : 'Modifier' }}</button>
+
+  <div class="schedule">
+    <h4>📅 Mon programme ({{ bookedCount() }})</h4>
+    @for (c of bookedConferences(); track c.id) {
+      <div class="schedule-item">
+        <strong>{{ c.title }}</strong>
+        <small>{{ c.date | date:'dd/MM · HH:mm' }} · {{ c.place }}</small>
+      </div>
+    } @empty {
+      <p class="empty-schedule">Aucune conférence réservée.</p>
+    }
+  </div>
 </div>

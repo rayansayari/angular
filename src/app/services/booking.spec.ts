@@ -1,0 +1,39 @@
+import { TestBed } from '@angular/core/testing';
+import { BookingService } from './booking';
+import { ConferenceService } from './conference';
+
+describe('BookingService', () => {
+  let bookingService: BookingService;
+  let conferenceService: ConferenceService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    bookingService = TestBed.inject(BookingService);
+    conferenceService = TestBed.inject(ConferenceService);
+  });
+
+  it('should be created', () => {
+    expect(bookingService).toBeTruthy();
+  });
+
+  it('should book an available conference once and update count', () => {
+    const target = conferenceService.conferences()[0];
+    const initialParticipants = target.nbParticipants;
+
+    bookingService.book(target);
+    bookingService.book(target);
+
+    expect(bookingService.isBooked(target.id)).toBe(true);
+    expect(bookingService.bookedCount()).toBe(1);
+    expect(conferenceService.conferences()[0].nbParticipants).toBe(initialParticipants + 1);
+  });
+
+  it('should not book a full conference', () => {
+    const full = conferenceService.conferences().find((c) => conferenceService.remaining(c) === 0)!;
+
+    bookingService.book(full);
+
+    expect(bookingService.isBooked(full.id)).toBe(false);
+    expect(bookingService.bookedCount()).toBe(0);
+  });
+});

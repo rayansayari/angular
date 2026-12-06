@@ -23,6 +23,15 @@
 }
 .navbar a:hover { color: var(--primary); background: #f1f0ff; }
 .navbar a.active { color: var(--primary); background: #eeefff; }
+.navbar .badge {
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
 @media (max-width: 620px) {
   .navbar { justify-content: flex-start; overflow-x: auto; }
   .navbar a { white-space: nowrap; }

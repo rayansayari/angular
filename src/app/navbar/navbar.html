@@ -2,8 +2,11 @@
   @for (item of menu; track item) {
     <a href="#"
        [class.active]="item === active"
-       (click)="select(item)">
+       (click)="select(item); $event.preventDefault()">
       {{ item }}
+      @if (item === 'Mes inscriptions') {
+        <span class="badge">{{ bookedCount() }}</span>
+      }
     </a>
   }
 </nav>

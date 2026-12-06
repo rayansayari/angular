@@ -31,3 +31,21 @@ button {
   cursor: pointer;
 }
 button:hover { background: var(--primary-dark); }
+.schedule {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.schedule h4 { margin: 0 0 10px; font-size: 0.9rem; color: var(--text); }
+.schedule-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: #f6f7fb;
+  font-size: 0.84rem;
+}
+.schedule-item small { color: var(--muted); }
+.empty-schedule { margin: 0; font-style: italic; }

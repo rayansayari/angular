@@ -1,14 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { UpperCasePipe } from '@angular/common';
+import { DatePipe, UpperCasePipe } from '@angular/common';
+import { BookingService } from '../services/booking';
 
 @Component({
   selector: 'app-user-profile',
-  imports: [FormsModule, UpperCasePipe],
+  imports: [FormsModule, UpperCasePipe, DatePipe],
   templateUrl: './user-profile.html',
   styleUrl: './user-profile.css',
 })
 export class UserProfile {
+  private readonly bookingService = inject(BookingService);
+
+  readonly bookedConferences = this.bookingService.bookedConferences;
+  readonly bookedCount = this.bookingService.bookedCount;
+
   user = {
     firstName: 'Ahmed',
     lastName: 'Ben Salah',

@@ -40,9 +40,9 @@
             </div>
           </div>
           <button [ngClass]="buttonClass(c)"
-                  [disabled]="remaining(c) === 0"
+                  [disabled]="remaining(c) === 0 || isBooked(c)"
                   (click)="register(c)">
-            {{ remaining(c) === 0 ? 'Complet' : 'S’inscrire' }}
+            {{ isBooked(c) ? 'Inscrit ✓' : remaining(c) === 0 ? 'Complet' : 'S’inscrire' }}
           </button>
         </article>
       } @empty {
