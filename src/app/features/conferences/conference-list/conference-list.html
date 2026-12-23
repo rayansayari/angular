@@ -4,9 +4,16 @@
       <span class="section-kicker">À découvrir</span>
       <h2>Conférences à venir</h2>
     </div>
+    <a class="add-link" routerLink="/conferences/new">+ Ajouter une conférence</a>
   </div>
 
-  @if (conferences().length === 0) {
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  @if (!loaded()) {
+    <p class="empty">{{ loadError() ? 'Catalogue indisponible.' : 'Chargement…' }}</p>
+  } @else if (conferences().length === 0) {
     <p class="empty">Aucune conférence enregistrée.</p>
   } @else {
 
@@ -19,7 +26,7 @@
       @for (c of upcoming(); track c.id) {
         <article class="card">
           <div class="card-top">
-            <span class="category">Événement</span>
+            <span class="category">{{ c.category }}</span>
             <span class="spots">{{ remaining(c) }} places</span>
           </div>
           <h3>
@@ -48,6 +55,10 @@
                     (click)="register(c)">
               {{ isBooked(c) ? 'Inscrit ✓' : remaining(c) === 0 ? 'Complet' : 'S’inscrire' }}
             </button>
+            <div class="manage-actions">
+              <a [routerLink]="['/conferences', c.id, 'edit']">Modifier</a>
+              <button type="button" class="btn-delete" (click)="remove(c)">Supprimer</button>
+            </div>
           </div>
         </article>
       } @empty {

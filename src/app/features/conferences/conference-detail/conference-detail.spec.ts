@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { ConferenceDetail } from './conference-detail';
+import { loadTestConferences, provideTestBackend } from '../../../testing/conference-testing';
 
 describe('ConferenceDetail', () => {
   let component: ConferenceDetail;
@@ -9,12 +10,13 @@ describe('ConferenceDetail', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ConferenceDetail],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideTestBackend()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ConferenceDetail);
     fixture.componentRef.setInput('id', '1');
     component = fixture.componentInstance;
+    loadTestConferences();
     await fixture.whenStable();
   });
 

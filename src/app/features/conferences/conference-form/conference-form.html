@@ -1,0 +1,72 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="form-grid" novalidate>
+  <div class="field">
+    <label for="title">Titre</label>
+    <input type="text" id="title" formControlName="title" [attr.aria-invalid]="!!errorOf('title')" placeholder="Ex. Angular Summit" />
+    <small class="counter" [class.over]="titleLength() > titleMax">{{ titleLength() }} / {{ titleMax }} caractères</small>
+    @if (errorOf('title'); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+  </div>
+
+  <div class="field">
+    <label for="description">Description</label>
+    <textarea rows="4" id="description" formControlName="description" [attr.aria-invalid]="!!errorOf('description')"></textarea>
+    <small class="counter" [class.over]="descriptionLength() > descriptionMax">{{ descriptionLength() }} / {{ descriptionMax }} caractères</small>
+    @if (errorOf('description'); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+  </div>
+
+  <div class="field">
+    <label for="category">Catégorie</label>
+    <select id="category" formControlName="category" [attr.aria-invalid]="!!errorOf('category')">
+      <option value="">-- Choisir une catégorie --</option>
+      @for (c of categories; track c) {
+        <option [value]="c">{{ c }}</option>
+      }
+    </select>
+    @if (errorOf('category'); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+  </div>
+
+  <div class="field">
+    <label for="place">Lieu</label>
+    <input type="text" id="place" formControlName="place" [attr.aria-invalid]="!!errorOf('place')" placeholder="Ex. Tunis" />
+    @if (errorOf('place'); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+  </div>
+
+  <div class="field">
+    <label for="date">Date et heure</label>
+    <input type="datetime-local" id="date" formControlName="date" [attr.aria-invalid]="!!errorOf('date')" />
+    @if (errorOf('date'); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+  </div>
+
+  <div class="field">
+    <label for="maxParticipants">Nombre maximal de participants</label>
+    <input type="number" min="1" step="1" id="maxParticipants" formControlName="maxParticipants" [attr.aria-invalid]="!!errorOf('maxParticipants')" />
+    @if (errorOf('maxParticipants'); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+  </div>
+
+  <div class="field">
+    <label for="nbParticipants">Déjà inscrits</label>
+    <input type="number" min="0" step="1" id="nbParticipants" formControlName="nbParticipants" [attr.aria-invalid]="!!errorOf('nbParticipants')" />
+    @if (errorOf('nbParticipants'); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+  </div>
+
+  <p class="status" [class.valid]="status() === 'VALID'" aria-live="polite">
+    {{ status() === 'VALID' ? 'Formulaire valide ✓' : 'Formulaire incomplet ou invalide' }}
+  </p>
+
+  <button type="submit" [disabled]="!canSave()">
+    {{ saving() ? 'Enregistrement…' : 'Enregistrer' }}
+  </button>
+</form>

@@ -1,6 +1,12 @@
 <app-header />
 <app-navbar />
 <main>
+  @if (loadError()) {
+    <p class="load-error" role="alert">
+      Impossible de charger les conférences. Démarrez le backend avec « npm run server », puis
+      rechargez la page.
+    </p>
+  }
   <router-outlet />
 </main>
 <app-footer />

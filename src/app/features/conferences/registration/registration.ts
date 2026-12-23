@@ -46,9 +46,10 @@ export class Registration {
       return;
     }
 
-    this.bookingService.book(conf);
-    if (this.bookingService.isBooked(conf.id)) {
-      this.router.navigate(['/conferences/confirmation'], { queryParams: { conf: conf.id } });
-    }
+    this.bookingService.book(conf).subscribe({
+      next: () =>
+        this.router.navigate(['/conferences/confirmation'], { queryParams: { conf: conf.id } }),
+      error: () => this.feedback.set('Inscription impossible : le backend ne répond pas.'),
+    });
   }
 }

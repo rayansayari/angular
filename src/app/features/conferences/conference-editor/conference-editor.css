@@ -1,0 +1,13 @@
+.page-card {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.back-link { color: var(--primary); font-size: 0.9rem; font-weight: 700; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+h2 { margin: 12px 0 18px; font-size: 1.45rem; }
+.error { margin: 16px 0 0; color: var(--danger); font-weight: 600; }

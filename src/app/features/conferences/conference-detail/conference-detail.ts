@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { DatePipe, NgClass, UpperCasePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { Conference } from '../../../core/models/conference';
@@ -26,6 +26,9 @@ export class ConferenceDetail {
     this.conferenceService.conferences().find((c) => c.id === Number(this.id()))
   );
 
+  readonly loaded = this.conferenceService.loaded;
+  readonly error = signal('');
+
   remaining(c: Conference): number {
     return this.conferenceService.remaining(c);
   }
@@ -40,9 +43,20 @@ export class ConferenceDetail {
   }
 
   register(c: Conference): void {
-    this.bookingService.book(c);
-    if (this.bookingService.isBooked(c.id)) {
-      this.router.navigate(['/conferences/confirmation'], { queryParams: { conf: c.id } });
-    }
+    this.error.set('');
+    this.bookingService.book(c).subscribe({
+      next: () =>
+        this.router.navigate(['/conferences/confirmation'], { queryParams: { conf: c.id } }),
+      error: () => this.error.set('Inscription impossible : le backend ne répond pas.'),
+    });
+  }
+
+  remove(c: Conference): void {
+    if (!confirm(`Supprimer définitivement « ${c.title} » ?`)) return;
+    this.error.set('');
+    this.conferenceService.deleteConference(c.id).subscribe({
+      next: () => this.router.navigate(['/conferences']),
+      error: () => this.error.set('Suppression impossible : le backend ne répond pas.'),
+    });
   }
 }

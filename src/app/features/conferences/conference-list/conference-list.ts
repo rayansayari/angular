@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe, NgClass, UpperCasePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
@@ -12,7 +12,7 @@ import { BookingService } from '../../../core/services/booking';
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })
-export class ConferenceList {
+export class ConferenceList implements OnInit {
   private readonly conferenceService = inject(ConferenceService);
   private readonly bookingService = inject(BookingService);
   private readonly router = inject(Router);
@@ -20,6 +20,14 @@ export class ConferenceList {
   conferences = this.conferenceService.conferences;
   upcoming = this.conferenceService.upcoming;
   search = this.conferenceService.search;
+  loaded = this.conferenceService.loaded;
+  loadError = this.conferenceService.loadError;
+  error = signal('');
+
+  ngOnInit(): void {
+    // Rafraîchit la liste à chaque visite ; l'erreur est exposée par loadError.
+    this.conferenceService.getAllConferences().subscribe({ error: () => {} });
+  }
 
   remaining(c: Conference) {
     return this.conferenceService.remaining(c);
@@ -35,9 +43,19 @@ export class ConferenceList {
   }
 
   register(c: Conference): void {
-    this.bookingService.book(c);
-    if (this.bookingService.isBooked(c.id)) {
-      this.router.navigate(['/conferences/confirmation'], { queryParams: { conf: c.id } });
-    }
+    this.error.set('');
+    this.bookingService.book(c).subscribe({
+      next: () =>
+        this.router.navigate(['/conferences/confirmation'], { queryParams: { conf: c.id } }),
+      error: () => this.error.set('Inscription impossible : le backend ne répond pas.'),
+    });
+  }
+
+  remove(c: Conference): void {
+    if (!confirm(`Supprimer définitivement « ${c.title} » ?`)) return;
+    this.error.set('');
+    this.conferenceService.deleteConference(c.id).subscribe({
+      error: () => this.error.set('Suppression impossible : le backend ne répond pas.'),
+    });
   }
 }

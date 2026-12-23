@@ -5,6 +5,7 @@
       <span class="spots">{{ remaining(c) }} places disponibles</span>
     </div>
 
+    <span class="category">{{ c.category }}</span>
     <h2>{{ c.title | uppercase }}</h2>
     <p class="description">{{ c.description }}</p>
 
@@ -37,10 +38,15 @@
               (click)="register(c)">
         {{ isBooked(c) ? 'Inscrit ✓' : remaining(c) === 0 ? 'Complet' : 'S’inscrire' }}
       </button>
-      <a class="btn-secondary" routerLink="/conferences">Retour à la liste</a>
+      <a class="btn-secondary" [routerLink]="['/conferences', c.id, 'edit']">Modifier</a>
+      <button type="button" class="btn-red" (click)="remove(c)">Supprimer</button>
     </div>
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
   </article>
-} @else {
+} @else if (loaded()) {
   <section class="not-found-box">
     <h2>Conférence introuvable</h2>
     <p>Aucune conférence ne correspond à l’identifiant demandé ({{ id() }}).</p>

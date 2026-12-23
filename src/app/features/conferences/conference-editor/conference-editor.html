@@ -1,0 +1,18 @@
+<section class="page-card">
+  <a class="back-link" routerLink="/conferences">← Retour à la liste</a>
+  <h2>{{ id() ? 'Modifier la conférence' : 'Ajouter une conférence' }}</h2>
+
+  @if (!id()) {
+    <app-conference-form [saving]="saving()" (save)="save($event)" />
+  } @else if (conference(); as c) {
+    <app-conference-form [conference]="c" [saving]="saving()" (save)="save($event)" />
+  } @else if (loaded()) {
+    <p>Aucune conférence ne correspond à l’identifiant {{ id() }}.</p>
+  } @else {
+    <p>Chargement…</p>
+  }
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+</section>

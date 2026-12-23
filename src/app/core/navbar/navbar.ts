@@ -21,6 +21,7 @@ export class Navbar {
   readonly menu: NavItem[] = [
     { label: 'Accueil', path: '/home', exact: true },
     { label: 'Conférences', path: '/conferences' },
+    { label: 'Ajouter', path: '/conferences/new' },
     { label: 'Inscription', path: '/conferences/registration' },
     { label: 'Mes inscriptions', path: '/profile' },
     { label: 'Contact', path: '/contact' },

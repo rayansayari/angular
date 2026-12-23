@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Confirmation } from './confirmation';
+import { loadTestConferences, provideTestBackend } from '../../../testing/conference-testing';
 
 describe('Confirmation', () => {
   let component: Confirmation;
@@ -9,12 +10,13 @@ describe('Confirmation', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Confirmation],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideTestBackend()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Confirmation);
     fixture.componentRef.setInput('conf', '1');
     component = fixture.componentInstance;
+    loadTestConferences();
     await fixture.whenStable();
   });
 

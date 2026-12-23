@@ -1,0 +1,44 @@
+{
+  "conferences": [
+    {
+      "id": 1,
+      "title": "Angular Summit",
+      "description": "Les nouveautés d’Angular 21",
+      "category": "Web",
+      "place": "Tunis",
+      "date": "2026-12-10T09:00:00",
+      "maxParticipants": 100,
+      "nbParticipants": 60
+    },
+    {
+      "id": 2,
+      "title": "Cloud Native Day",
+      "description": "Kubernetes et microservices",
+      "category": "Cloud",
+      "place": "Sousse",
+      "date": "2027-01-20T10:00:00",
+      "maxParticipants": 50,
+      "nbParticipants": 45
+    },
+    {
+      "id": 3,
+      "title": "AI Conference",
+      "description": "IA générative en entreprise",
+      "category": "IA",
+      "place": "Sfax",
+      "date": "2027-02-15T14:00:00",
+      "maxParticipants": 30,
+      "nbParticipants": 30
+    },
+    {
+      "id": 4,
+      "title": "Web Meetup (passé)",
+      "description": "Édition précédente",
+      "category": "Web",
+      "place": "Tunis",
+      "date": "2026-09-10T18:00:00",
+      "maxParticipants": 40,
+      "nbParticipants": 12
+    }
+  ]
+}

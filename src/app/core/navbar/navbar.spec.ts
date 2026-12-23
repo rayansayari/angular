@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { Navbar } from './navbar';
 import { BookingService } from '../services/booking';
 import { ConferenceService } from '../services/conference';
+import { flushConferenceUpdate, loadTestConferences, provideTestBackend } from '../../testing/conference-testing';
 
 describe('Navbar', () => {
   let component: Navbar;
@@ -13,13 +14,14 @@ describe('Navbar', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Navbar],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideTestBackend()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Navbar);
     component = fixture.componentInstance;
     bookingService = TestBed.inject(BookingService);
     conferenceService = TestBed.inject(ConferenceService);
+    loadTestConferences();
     await fixture.whenStable();
   });
 
@@ -32,7 +34,8 @@ describe('Navbar', () => {
     expect(badgeBefore).toBe('0');
 
     const firstConf = conferenceService.conferences()[0];
-    bookingService.book(firstConf);
+    bookingService.book(firstConf).subscribe();
+    flushConferenceUpdate(firstConf.id);
     fixture.detectChanges();
 
     const badgeAfter = fixture.nativeElement.querySelector('.badge')?.textContent?.trim();

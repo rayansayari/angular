@@ -26,6 +26,8 @@
 }
 h2 { margin: 0 0 10px; font-size: 1.6rem; }
 .description { margin: 0 0 20px; color: var(--muted); line-height: 1.55; }
+.category { color: var(--primary); font-size: 0.78rem; font-weight: 800; }
+.error { margin: 14px 0 0; color: var(--danger); font-weight: 600; }
 .info-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
